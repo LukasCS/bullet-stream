@@ -1,0 +1,140 @@
+{
+ "measuredAt": "2026-12-10T13:04:09.135Z",
+ "where": "Windows_NT x64, Node v26.13.0, client and server on one machine over 127.0.0.1",
+ "tickHz": 30,
+ "secondsPerRun": 4,
+ "readings": [
+  {
+   "kind": "grpc",
+   "bullets": 10,
+   "seconds": 4.01,
+   "down": 5301,
+   "up": 878,
+   "statesPerSecond": 29.9,
+   "bytesPerState": 177,
+   "latencyP50": 16.1,
+   "latencyP95": 32.4
+  },
+  {
+   "kind": "ws-proto",
+   "bullets": 10,
+   "seconds": 4,
+   "down": 5008,
+   "up": 573,
+   "statesPerSecond": 30,
+   "bytesPerState": 167,
+   "latencyP50": 31.5,
+   "latencyP95": 47.2
+  },
+  {
+   "kind": "ws-json",
+   "bullets": 10,
+   "seconds": 4,
+   "down": 10842,
+   "up": 1522,
+   "statesPerSecond": 30,
+   "bytesPerState": 361,
+   "latencyP50": 31.7,
+   "latencyP95": 47.6
+  },
+  {
+   "kind": "rest-json",
+   "bullets": 10,
+   "seconds": 4.01,
+   "down": 18675,
+   "up": 7111,
+   "statesPerSecond": 29.9,
+   "bytesPerState": 624,
+   "latencyP50": 32.2,
+   "latencyP95": 47.9
+  },
+  {
+   "kind": "grpc",
+   "bullets": 100,
+   "seconds": 4,
+   "down": 43121,
+   "up": 912,
+   "statesPerSecond": 30,
+   "bytesPerState": 1437,
+   "latencyP50": 31.8,
+   "latencyP95": 33
+  },
+  {
+   "kind": "ws-proto",
+   "bullets": 100,
+   "seconds": 4,
+   "down": 42380,
+   "up": 568,
+   "statesPerSecond": 30,
+   "bytesPerState": 1413,
+   "latencyP50": 31.6,
+   "latencyP95": 47.1
+  },
+  {
+   "kind": "ws-json",
+   "bullets": 100,
+   "seconds": 4.01,
+   "down": 89267,
+   "up": 1529,
+   "statesPerSecond": 29.9,
+   "bytesPerState": 2984,
+   "latencyP50": 31.5,
+   "latencyP95": 47
+  },
+  {
+   "kind": "rest-json",
+   "bullets": 100,
+   "seconds": 4.02,
+   "down": 97875,
+   "up": 7165,
+   "statesPerSecond": 30.1,
+   "bytesPerState": 3248,
+   "latencyP50": 32,
+   "latencyP95": 47.3
+  },
+  {
+   "kind": "grpc",
+   "bullets": 1000,
+   "seconds": 4.01,
+   "down": 449905,
+   "up": 1144,
+   "statesPerSecond": 30.2,
+   "bytesPerState": 14910,
+   "latencyP50": 32.1,
+   "latencyP95": 33.6
+  },
+  {
+   "kind": "ws-proto",
+   "bullets": 1000,
+   "seconds": 4.01,
+   "down": 448739,
+   "up": 577,
+   "statesPerSecond": 30.2,
+   "bytesPerState": 14878,
+   "latencyP50": 31.7,
+   "latencyP95": 47.4
+  },
+  {
+   "kind": "ws-json",
+   "bullets": 1000,
+   "seconds": 4.01,
+   "down": 902886,
+   "up": 1519,
+   "statesPerSecond": 29.9,
+   "bytesPerState": 30163,
+   "latencyP50": 31.7,
+   "latencyP95": 47.5
+  },
+  {
+   "kind": "rest-json",
+   "bullets": 1000,
+   "seconds": 4.01,
+   "down": 902449,
+   "up": 7051,
+   "statesPerSecond": 29.7,
+   "bytesPerState": 30429,
+   "latencyP50": 32.4,
+   "latencyP95": 48
+  }
+ ]
+}

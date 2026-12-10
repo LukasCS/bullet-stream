@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullet Stream</title>
+<meta name="description" content="The same game traffic over gRPC, WebSocket and REST, with protobuf and with JSON, measured byte by byte on the wire.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Bullet Stream</h1>
+  <p class="lead">A game server sends the positions of its bullets 30 times a second. The same messages travel four ways: gRPC, WebSocket with protobuf, WebSocket with JSON, and REST with JSON. A relay in between counts every byte.</p>
+  <p id="mode" class="mode" role="status">Loading the measurements</p>
+</header>
+<main class="viz-root">
+  <form class="filters" id="filters" aria-label="What is shown">
+    <fieldset>
+      <legend>Bullets on screen</legend>
+      <div id="bullet-choices" class="choices"></div>
+    </fieldset>
+  </form>
+
+  <ul class="legend" id="legend" aria-label="The four transports"></ul>
+
+  <section class="card" id="live-card" aria-labelledby="live-title" hidden>
+    <h2 id="live-title">Right now: bytes a second from server to client</h2>
+    <p class="sub">All four run on this machine at this moment. One point a second, the last 60 seconds.</p>
+    <div class="chart" id="live-chart"></div>
+  </section>
+
+  <div class="pair">
+    <section class="card" aria-labelledby="down-title">
+      <h2 id="down-title">Bytes a second, server to client</h2>
+      <p class="sub" id="down-sub"></p>
+      <div class="chart" id="down-chart"></div>
+    </section>
+    <section class="card" aria-labelledby="up-title">
+      <h2 id="up-title">Bytes a second, client to server</h2>
+      <p class="sub" id="up-sub"></p>
+      <div class="chart" id="up-chart"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="world-title">
+    <h2 id="world-title">What the bytes carry</h2>
+    <p class="sub" id="world-sub"></p>
+    <canvas id="world" width="800" height="600" role="img" aria-label="The game world: a player and bouncing bullets"></canvas>
+  </section>
+
+  <section class="card" aria-labelledby="found-title">
+    <h2 id="found-title">What the numbers say</h2>
+    <ul id="found" class="found"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="table-title">
+    <h2 id="table-title">Every measurement</h2>
+    <p class="sub" id="table-sub"></p>
+    <div class="scroll">
+      <table id="table">
+        <thead><tr>
+          <th scope="col">Bullets</th><th scope="col">Transport</th>
+          <th scope="col" class="num">Bytes/s down</th><th scope="col" class="num">Bytes/s up</th><th scope="col" class="num">Bytes per state</th>
+          <th scope="col" class="num">States/s</th><th scope="col" class="num">Round trip, median</th><th scope="col" class="num">Round trip, 95 %</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer><p>Code, method and limits: <a href="https://github.com/LukasCS/bullet-stream">github.com/LukasCS/bullet-stream</a>. Run <code>npm start</code> there to see the chart move on your own machine.</p></footer>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+// The traffic of a small bullet-dodging game. The same three messages travel over every transport that is compared.
+syntax = "proto3";
+
+package bullets;
+
+service Game {
+  // The player sends inputs, the server sends the state of the world 30 times a second.
+  rpc Play(stream Input) returns (stream State);
+}
+
+message Input {
+  uint32 seq = 1;      // counts up with every input
+  sint32 dx = 2;       // -1, 0 or 1
+  sint32 dy = 3;
+  double sent_at = 4;  // the client's clock in milliseconds, echoed back to measure the round trip
+}
+
+message Bullet {
+  uint32 id = 1;
+  float x = 2;
+  float y = 3;
+}
+
+message State {
+  uint32 tick = 1;
+  uint32 ack = 2;          // the newest input the server has applied
+  double ack_sent_at = 3;  // that input's sent_at
+  float px = 4;            // the player
+  float py = 5;
+  repeated Bullet bullets = 6;
+}

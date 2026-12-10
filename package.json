@@ -1,0 +1,27 @@
+{
+  "name": "bullet-stream",
+  "version": "1.0.0",
+  "description": "The same game traffic over gRPC, WebSocket and REST, measured on the wire and shown on a live chart.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "types": "tsc --noEmit",
+    "build": "node tools/build.mjs",
+    "bench": "node src/bench.ts",
+    "start": "node src/live.ts"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "protobufjs": "^8.8.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
